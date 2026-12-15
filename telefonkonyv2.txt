@@ -1,0 +1,10 @@
+Kis Pista   30/234 5678   kispista@gmail.com
+Nagy Béla   20/231 1234  nagybela@gmail.com
+Gőz Géza   30/678 9876   gozgeza@gmail.com
+Sas Sándor   70/324 5444 sassandor@gmail.com
+Vas Ilona   20/231 4322  vas ilona@gmail.com
+Apati Manó   20/678 4567 apatimano@gmail.com
+Nagy Ubul   20/657 8756 nagyubul@gmail.com
+Kis Imre   20/123 5647 kisimre@gmail.com
+Nagy Ernő   20/2222 222 nagyerno@gmail.com
+Fargó Milán 70/ 3273 905 faragomilan@gmail.com
