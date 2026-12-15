@@ -7,39 +7,39 @@ adatfajl = "telefonkonyv.csv"
 segedfjl = "segedlet.txt"
 
 
-def fajl_inicializalas():
-    """Létrehozza az alapértelmezett fájlokat, ha még nem léteznek."""
+def A():
+    
     if not os.path.exists(adatfajl):
-        with open(ADAT_FAJL, "w", encoding="utf-8") as f:
-            f.write("Kis Pista;30/234 5678;kis.pista@email.hu\n")
-            f.write("Nagy Béla;20/231 1234;nagy.bela@email.hu\n")
-            f.write("Gőz Géza;30/678 9876;goz.geza@email.hu\n")
-            f.write("Sas Sándor;70/324 5444;sas.sandor@email.hu\n")
-            f.write("Vas Ilona;20/231 4322;vas.ilona@email.hu\n")
+        with open(adatfajl, "w", encoding="utf-8") as f:
+            f.write("Kis Pista;30/234 5678;kis.pista@email.hu")
+            f.write("Nagy Béla;20/231 1234geza@email.hu")
+            f.write("Sas Sándor;70/324 5444;sas.sandor@email.hu")
+            f.write("Vas Ilona;20/231 4322;vas.;nagy.bela@email.hu")
+            f.write("Gőz Géza;30/678 9876;goz.ilona@email.hu")
 
-    if not os.path.exists(SEGEDLET_FAJL):
-        with open(SEGEDLET_FAJL, "w", encoding="utf-8") as f:
-            f.write("=== TELEFONKÖNYV SEGÉDLET ===\n")
+    if not os.path.exists(segedfjl):
+        with open(segedfjl, "w", encoding="utf-8") as f:
+            f.write("=== TELEFONKÖNYV SEGÉDLET ===")
             f.write(
-                "Ez a program névjegyek (név, telefonszám, e-mail) kezelésére szolgál.\n\n"
+                "Ez a program névjegyek (név, telefonszám, e-mail) kezelésére szolgál."
             )
-            f.write("Menüpontok működése:\n")
-            f.write("1. Listázás: Megjeleníti az összes mentett kontaktot.\n")
+            f.write("Menüpontok működése:")
+            f.write("1. Listázás: Megjeleníti az összes mentett kontaktot.")
             f.write(
-                "2. Új adat: Új személyt rögzít, ha a neve még nem szerepel a listában.\n"
+                "2. Új adat: Új személyt rögzít, ha a neve még nem szerepel a listában."
             )
             f.write(
-                "3. Keresés: Név alapján kikeresi a telefonszámot és az e-mail címet.\n"
+                "3. Keresés: Név alapján kikeresi a telefonszámot és az e-mail címet."
             )
-            f.write("4. Kilépés: Bezárja az alkalmazást.\n")
-            f.write("5. Segédlet: Megjeleníti ezt a tájékoztató szöveget.\n")
+            f.write("4. Kilépés: Bezárja az alkalmazást.")
+            f.write("5. Segédlet: Megjeleníti ezt a tájékoztató szöveget.")
 
 
-def adatok_beolvasasa():
-    """Beolvassa a CSV fájl tartalmát egy listába."""
+def B():
+    
     kontaktok = []
-    if os.path.exists(ADAT_FAJL):
-        with open(ADAT_FAJL, "r", encoding="utf-8") as f:
+    if os.path.exists(adatfajl):
+        with open(adatfajl, "r", encoding="utf-8") as f:
             for sor in f:
                 sor = sor.strip()
                 if sor:
@@ -53,8 +53,8 @@ def adatok_beolvasasa():
     return kontaktok
 
 
-def telefonkonyv_listazasa():
-    """1. menüpont: Kilistázza a telefonkönyv tartalmát."""
+def C():
+   
     kontaktok = adatok_beolvasasa()
     print(f"\n{'Név':<20} {'Telefonszám':<18} {'E-mail cím'}")
     print("-" * 60)
@@ -66,56 +66,56 @@ def telefonkonyv_listazasa():
     print()
 
 
-def uj_adat_bevitele():
-    """2. menüpont: Új kontakt felvétele névellenőrzéssel."""
+def D():
+    
     print("\n--- Új adat bevitele ---")
     uj_nev = input("Név: ").strip()
 
     if not uj_nev:
-        print("A név megadása kötelező!\n")
+        print("A név megadása kötelező!")
         return
 
     kontaktok = adatok_beolvasasa()
     for k in kontaktok:
         if k["nev"].lower() == uj_nev.lower():
-            print("Van már ilyen név a telefonkönyvben!\n")
+            print("Van már ilyen név a telefonkönyvben!")
             return
 
     uj_telefon = input("Telefonszám: ").strip()
     uj_email = input("E-mail cím: ").strip()
 
-    with open(ADAT_FAJL, "a", encoding="utf-8") as f:
-        f.write(f"{uj_nev};{uj_telefon};{uj_email}\n")
+    with open(adatfajl, "a", encoding="utf-8") as f:
+        f.write(f"{uj_nev};{uj_telefon};{uj_email}")
 
-    print("Az új adat sikeresen mentve!\n")
+    print("Az új adat sikeresen mentve!")
 
 
-def kereses_nev_szerint():
-    """3. menüpont: Keresés név alapján."""
+def E():
+    
     print("\n--- Keresés név szerint ---")
     keresett_nev = input("Keresett név: ").strip()
 
     kontaktok = adatok_beolvasasa()
     for k in kontaktok:
         if k["nev"].lower() == keresett_nev.lower():
-            print(f"Találat -> Telefonszám: {k['telefon']} | E-mail: {k['email']}\n")
+            print(f"Találat -> Telefonszám: {k['telefon']} | E-mail: {k['email']}")
             return
 
-    print("Nincs ilyen név a telefonkönyvben!\n")
+    print("Nincs ilyen név a telefonkönyvben!")
 
 
-def segedlet_megjelenitese():
-    """5. menüpont: Segédlet beolvasása txt fájlból."""
+def F():
+    
     print()
-    if os.path.exists(SEGEDLET_FAJL):
-        with open(SEGEDLET_FAJL, "r", encoding="utf-8") as f:
+    if os.path.exists(segedfjl):
+        with open(adatfajl, "r", encoding="utf-8") as f:
             print(f.read())
     else:
         print("A segedlet.txt fájl nem található!")
     print()
 
 
-def menu_megjelenitese():
+def G():
     """Kirajzolja a főmenüt."""
     print("Telefonkönyv")
     print("-----------------------------------")
@@ -127,7 +127,7 @@ def menu_megjelenitese():
     print("---------------------------------")
 
 
-def main():
+def H():
     fajl_inicializalas()
 
     while True:
@@ -146,8 +146,15 @@ def main():
         elif valasztas == "5":
             segedlet_megjelenitese()
         else:
-            print("Hibás menüpont választás!\n")
+            print("Hibás menüpont választás!")
 
-
-
+#Főeljárások
+A()
+B()
+C()
+D()
+E()
+F()
+G()
+H()
 
